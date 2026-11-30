@@ -8,15 +8,22 @@ Start only after your **Block 1 Pull Request is open and reviewed by your Pod Le
 
 ## Table of Contents
 
-- [What You Will Learn](#what-you-will-learn)
-- [Files](#files)
-- [Before You Start](#before-you-start)
-- [Track A – CRUD and JOIN Queries](#track-a--crud-and-join-queries)
-- [Track B – Capstone Squad Schema](#track-b--capstone-squad-schema)
-- [Done Checklist](#done-checklist)
-- [Common Errors](#common-errors)
-- [Extra Challenge](#extra-challenge)
-- [Getting Help](#getting-help)
+- [Block 2 – CRUD Challenge and Capstone Schema Sync](#block-2--crud-challenge-and-capstone-schema-sync)
+  - [Table of Contents](#table-of-contents)
+  - [What You Will Learn](#what-you-will-learn)
+  - [Files](#files)
+  - [Before You Start](#before-you-start)
+  - [Track A – CRUD and JOIN Queries](#track-a--crud-and-join-queries)
+    - [1. Filtered query](#1-filtered-query)
+    - [2. Safe update](#2-safe-update)
+    - [3. Safe delete](#3-safe-delete)
+    - [4. Inner join](#4-inner-join)
+    - [Run and push](#run-and-push)
+  - [Track B – Capstone Squad Schema](#track-b--capstone-squad-schema)
+  - [Done Checklist](#done-checklist)
+  - [Common Errors](#common-errors)
+  - [Extra Challenge](#extra-challenge)
+  - [Getting Help](#getting-help)
 
 ---
 
@@ -29,10 +36,10 @@ Start only after your **Block 1 Pull Request is open and reviewed by your Pod Le
 
 ## Files
 
-| File | Purpose | Do you edit it? |
-| --- | --- | --- |
-| `starter.sql` | The four query TODOs | No |
-| `../Block 1/activity_schema.sql` | Add your queries to the **bottom** | **Yes** |
+| File                             | Purpose                            | Do you edit it? |
+| -------------------------------- | ---------------------------------- | --------------- |
+| `starter.sql`                    | The four query TODOs               | No              |
+| `../Block 1/activity_schema.sql` | Add your queries to the **bottom** | **Yes**         |
 
 ## Before You Start
 
@@ -121,13 +128,13 @@ Work with your squad around your **Backend & Data Lead**, inside your `squad-[na
 
 ## Common Errors
 
-| Symptom | Where to look |
-| --- | --- |
-| The filtered query returns nothing | Registration 1 needs `activity_id` 1 and status `'confirmed'` |
-| `ambiguous column name` | Both tables have an `id`, so write the table name or alias before it |
-| The join returns too many rows | The `ON` condition that links the two tables |
-| Every row changed or disappeared | A missing `WHERE`. Fix the query and run the whole script again |
-| Row ids look different from this page | Run the whole script from the top, so the tables are rebuilt |
+| Symptom                               | Where to look                                                        |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| The filtered query returns nothing    | Registration 1 needs `activity_id` 1 and status `'confirmed'`        |
+| `ambiguous column name`               | Both tables have an `id`, so write the table name or alias before it |
+| The join returns too many rows        | The `ON` condition that links the two tables                         |
+| Every row changed or disappeared      | A missing `WHERE`. Fix the query and run the whole script again      |
+| Row ids look different from this page | Run the whole script from the top, so the tables are rebuilt         |
 
 ## Extra Challenge
 

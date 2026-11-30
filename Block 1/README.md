@@ -27,10 +27,10 @@
 
 ## Files
 
-| File | Purpose | Do you edit it? |
-| --- | --- | --- |
-| `starter.sql` | Reset guards and the TODO list | No |
-| `activity_schema.sql` | Your solution | **Yes** |
+| File                  | Purpose                        | Do you edit it? |
+| --------------------- | ------------------------------ | --------------- |
+| `starter.sql`         | Reset guards and the TODO list | No              |
+| `activity_schema.sql` | Your solution                  | **Yes**         |
 
 ## Before You Start
 
@@ -47,25 +47,25 @@ Copy everything from `starter.sql` into `activity_schema.sql`. Keep the `PRAGMA`
 
 ### 2. Create the parent table: `activities` (TODO 1)
 
-| Column | Type | Constraint |
-| --- | --- | --- |
-| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` |
-| `title` | `TEXT` | `NOT NULL` |
-| `category` | `TEXT` | `NOT NULL` |
-| `max_seats` | `INTEGER` | `DEFAULT 30` |
-| `event_date` | `TEXT` | `NOT NULL` |
+| Column       | Type      | Constraint                  |
+| ------------ | --------- | --------------------------- |
+| `id`         | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` |
+| `title`      | `TEXT`    | `NOT NULL`                  |
+| `category`   | `TEXT`    | `NOT NULL`                  |
+| `max_seats`  | `INTEGER` | `DEFAULT 30`                |
+| `event_date` | `TEXT`    | `NOT NULL`                  |
 
 **Check:** use these exact column names. Block 2 depends on them.
 
 ### 3. Create the child table: `registrations` (TODO 2)
 
-| Column | Type | Constraint |
-| --- | --- | --- |
-| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` |
-| `student_name` | `TEXT` | `NOT NULL` |
-| `student_email` | `TEXT` | `UNIQUE NOT NULL` |
-| `activity_id` | `INTEGER` | `NOT NULL` |
-| `status` | `TEXT` | `DEFAULT 'confirmed'` |
+| Column          | Type      | Constraint                  |
+| --------------- | --------- | --------------------------- |
+| `id`            | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` |
+| `student_name`  | `TEXT`    | `NOT NULL`                  |
+| `student_email` | `TEXT`    | `UNIQUE NOT NULL`           |
+| `activity_id`   | `INTEGER` | `NOT NULL`                  |
+| `status`        | `TEXT`    | `DEFAULT 'confirmed'`       |
 
 Then add a **foreign key** so that `activity_id` references `activities(id)`.
 
@@ -77,12 +77,12 @@ First insert **3 different activities**, for example REST API Workshop, SQL Sche
 
 Then insert **4 registrations** in this order:
 
-| Row | `activity_id` | `status` |
-| --- | --- | --- |
-| 1 | `1` | `'confirmed'` |
-| 2 | `1` | `'waitlist'` |
-| 3 | `2` | leave it out |
-| 4 | `3` | leave it out |
+| Row | `activity_id` | `status`      |
+| --- | ------------- | ------------- |
+| 1   | `1`           | `'confirmed'` |
+| 2   | `1`           | `'waitlist'`  |
+| 3   | `2`           | leave it out  |
+| 4   | `3`           | leave it out  |
 
 Every student needs a different email. Leaving `status` out proves that the default works.
 
@@ -134,15 +134,15 @@ git push -u origin feature/yourname-db-schema
 
 ## Common Errors
 
-| Message contains | Where to look |
-| --- | --- |
-| `near ")": syntax error` | A comma after the last line inside `CREATE TABLE` |
-| `no such table` | The table name spelling, and whether it is created before you use it |
-| `has no column named` | Column names in `INSERT` must match `CREATE TABLE` |
-| `UNIQUE constraint failed: registrations.student_email` | Two students share an email |
-| `NOT NULL constraint failed` | A required column is missing from your `INSERT` |
-| `FOREIGN KEY constraint failed` | `activity_id` must be an existing activity id, and activities are inserted first |
-| `already exists` | The `DROP TABLE IF EXISTS` lines are missing |
+| Message contains                                        | Where to look                                                                    |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `near ")": syntax error`                                | A comma after the last line inside `CREATE TABLE`                                |
+| `no such table`                                         | The table name spelling, and whether it is created before you use it             |
+| `has no column named`                                   | Column names in `INSERT` must match `CREATE TABLE`                               |
+| `UNIQUE constraint failed: registrations.student_email` | Two students share an email                                                      |
+| `NOT NULL constraint failed`                            | A required column is missing from your `INSERT`                                  |
+| `FOREIGN KEY constraint failed`                         | `activity_id` must be an existing activity id, and activities are inserted first |
+| `already exists`                                        | The `DROP TABLE IF EXISTS` lines are missing                                     |
 
 ## Extra Challenge
 

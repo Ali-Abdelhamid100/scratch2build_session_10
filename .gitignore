@@ -1,0 +1,5 @@
+# Ignore generated local SQLite database binaries so only clean .sql scripts are committed
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
